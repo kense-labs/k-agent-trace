@@ -1,7 +1,7 @@
 namespace agent_trace;
 
 import std;
-import .internal.core;
+import .internal.agent_trace_core;
 
 struct ReplayVerdict {
     ok:            bool = false,
@@ -22,7 +22,7 @@ fn replay_calls(rec_tools: const i64[:], rec_hashes: const i64[:], act_tools: co
         return ReplayVerdict { ok: false, rc: 1, .. };
     }
     for i in 0..n {
-        let _ = core::step_matches(rec_tools[i], rec_hashes[i], act_tools[i], act_hashes[i]);
+        let _ = agent_trace_core::step_matches(rec_tools[i], rec_hashes[i], act_tools[i], act_hashes[i]);
         if rec_tools[i] != act_tools[i] || rec_hashes[i] != act_hashes[i] {
             return ReplayVerdict { ok: false, rc: 2, matched_steps: i, diverge_at: i };
         }

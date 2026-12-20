@@ -11,5 +11,11 @@ fn main() {
     let div = agent_trace::replay_calls(rt[..], rh[..], rt[..], ah[..]);
     assert(!div.ok && div.rc == 2 && div.matched_steps == 1 && div.diverge_at == 1);
     assert(agent_trace::trace_diagnostic(div.rc) == "replay diverged from recorded tool trace");
+
+    let short_t = [1];
+    let b1 = agent_trace::replay_calls(rt[..], rh[..], short_t[..], rh[..]);
+    assert(!b1.ok && b1.rc == 1);
+    assert(agent_trace::trace_diagnostic(0) == "ok");
+    assert(agent_trace::trace_diagnostic(1) == "trace length mismatch or empty trace");
     print("E2E OK");
 }

@@ -1,6 +1,6 @@
 # k-agent-trace
 
-K1780 · 调用轨迹回放 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1780 · 调用轨迹回放 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 智能体工具调用轨迹确定性回放校验器，逐事件核对工具标识与参数指纹并精确定位首个分歧步号。
 
@@ -11,7 +11,7 @@ K1780 · 调用轨迹回放 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_trace;`：
 
 ```sh
-k add kense-labs/k-agent-trace --version "^0.1.0"
+k add kense-labs/k-agent-trace --version "^0.1.1"
 k lock
 k audit
 ```

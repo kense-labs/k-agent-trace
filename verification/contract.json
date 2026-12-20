@@ -1,0 +1,8 @@
+{
+  "scope": "智能体工具调用轨迹确定性回放校验器，逐事件核对工具标识与参数指纹并精确定位首个分歧步号。",
+  "domain": "录制轨迹与回放轨迹长度、一致/分歧步号组合共 24 组状态。",
+  "mutant": [
+    "    if rec_tools[i] != act_tools[i] || rec_hashes[i] != act_hashes[i] {",
+    "    if rec_tools[i] != act_tools[i] {"
+  ]
+}

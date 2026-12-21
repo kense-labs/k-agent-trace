@@ -10,13 +10,13 @@ struct ReplayVerdict {
     diverge_at:    i64  = -1,
 }
 
-fn trace_diagnostic(rc: i64) -> const u8[:] {
+inline fn trace_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "trace length mismatch or empty trace"; }
     return "replay diverged from recorded tool trace";
 }
 
-fn replay_calls(rec_tools: const i64[:], rec_hashes: const i64[:], act_tools: const i64[:], act_hashes: const i64[:]) -> ReplayVerdict {
+inline fn replay_calls(rec_tools: const i64[:], rec_hashes: const i64[:], act_tools: const i64[:], act_hashes: const i64[:]) -> ReplayVerdict {
     let n = rec_tools.len;
     if n < 1 || rec_hashes.len != n || act_tools.len != n || act_hashes.len != n {
         return ReplayVerdict { ok: false, rc: 1, .. };
